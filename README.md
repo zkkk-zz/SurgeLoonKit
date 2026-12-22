@@ -1,6 +1,6 @@
-# Surge 与 Loon 模块
+# SurgeLoonKit
 
-按客户端、设备和功能整理的个人模块库。仓库保存源文件和本地安装说明。手机与 Mac 仍从原配置目录加载，不会因 GitHub 上的提交自动更新。
+按客户端、设备和功能整理的 Surge 与 Loon 模块库。仓库保存源文件和本地安装说明。手机与 Mac 仍从原配置目录加载，不会因 GitHub 上的提交自动更新。
 
 ## 常用入口
 
@@ -18,7 +18,7 @@
 
 - **Surge**　下载需要的功能目录，把其中的模块和 JS 原名放进同一个 Surge 配置目录。可先放脚本，再启用模块。设备模板必须先在本机生成。
 - **Loon**　[安装说明](Loon/)列出了插件、脚本和 V15 内置功能的对应关系。避免重复启用。
-- **下载**　[下载完整 ZIP](https://github.com/zkkk-zz/Surge-Loon-Modules/archive/refs/heads/main.zip) 或克隆本仓库。公开文件无需登录，请勿在链接中添加访问令牌。
+- **下载**　[下载完整 ZIP](https://github.com/zkkk-zz/SurgeLoonKit/archive/refs/heads/main.zip) 或克隆本仓库。公开文件无需登录，请勿在链接中添加访问令牌。
 
 ## 维护
 
