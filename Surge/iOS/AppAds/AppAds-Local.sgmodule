@@ -1,4 +1,4 @@
-#!name=App 广告净化 · 本地
+#!name=App 广告净化 · SurgeLoonKit
 #!desc=六款 App 的本地过滤。按需检查接口变化，不记录请求正文。各项 1 开启、0 关闭。
 #!system=ios
 #!version=1.0.9

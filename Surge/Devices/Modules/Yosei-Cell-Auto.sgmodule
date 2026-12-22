@@ -1,0 +1,13 @@
+#!name=Yosei 蜂窝预连接
+#!desc=仅这台 iPhone 在蜂窝切换或连接本机 Yosei 时探测。两种触发共享同一任务，最多 9 次。直连或恢复 Wi-Fi 即停止。
+#!system=ios
+#!arguments=iPhone:SET_DEVICE,MacIP:192.0.2.1
+#!arguments-desc=iPhone 为本机设备名称，MacIP 为配对 Mac 的 Tailscale IPv4。仅名称与本机一致时生效。
+#!version=4.0.0
+
+[Rule]
+#!REQUIREMENT "DEVICE_NAME=='{{{iPhone}}}'" AND,((DEST-PORT,7700),(PROTOCOL,TCP),(IP-CIDR,{{{MacIP}}}/32,no-resolve),(NOT,((IN-PORT,6152-6153))),(SCRIPT,YoseiConnectCell)),Yosei 专用流量
+
+[Script]
+#!REQUIREMENT "DEVICE_NAME=='{{{iPhone}}}'" YoseiWarmCell = type=event,event-name=network-changed,script-path=https://raw.githubusercontent.com/zkkk-zz/SurgeLoonKit/main/Surge/Devices/Scripts/Yosei-Cell-v4.js,timeout=75
+#!REQUIREMENT "DEVICE_NAME=='{{{iPhone}}}'" YoseiConnectCell = type=rule,argument="{{{MacIP}}}",script-path=https://raw.githubusercontent.com/zkkk-zz/SurgeLoonKit/main/Surge/Devices/Scripts/Yosei-Connect-v4.js,timeout=1

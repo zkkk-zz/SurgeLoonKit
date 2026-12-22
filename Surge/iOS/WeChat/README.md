@@ -1,6 +1,6 @@
 # 微信外链 · Surge 通知版 2.3.0
 
-更新 iPhone 原有的「微信外链 · 本地自动继续」模块，沿用原名称。停止在微信页面内尝试唤起 Safari，改为由用户点按 Surge 静音通知，将识别出的 HTTPS 链接交给 iOS 打开。
+通过 URL 安装「微信外链 · 浏览器通知」，旧的本地模块应在核对新版本后停用。停止在微信页面内尝试唤起 Safari，改为由用户点按 Surge 静音通知，将识别出的 HTTPS 链接交给 iOS 打开。
 
 ## 在手机上使用
 
@@ -15,7 +15,7 @@
 
 ## 安装与停用
 
-通过[模块地址](https://raw.githubusercontent.com/zkkk-zz/SurgeLoonKit/main/Surge/iOS/WeChat/WXExternal-Local.sgmodule)安装或更新同名模块。脚本由 Surge 下载，无需手工复制。iPhone 开启「微信外链 · 本地自动继续」，并允许 Surge 发送通知。需要已配置本机 Surge 的脚本和 HTTPS 解密，已信任证书。模块启用期间 Surge 能读取 weixin110.qq.com 的请求和响应，可能涉及登录态和完整链接。在模块列表关闭即可停止处理新页面。
+通过[模块地址](https://raw.githubusercontent.com/zkkk-zz/SurgeLoonKit/main/Surge/iOS/WeChat/WXExternal-Local.sgmodule)安装或更新同名模块。脚本由 Surge 下载，无需手工复制。iPhone 开启「微信外链 · 浏览器通知」，并允许 Surge 发送通知。需要已配置本机 Surge 的脚本和 HTTPS 解密，已信任证书。模块启用期间 Surge 能读取 weixin110.qq.com 的请求和响应，可能涉及登录态和完整链接。在模块列表关闭即可停止处理新页面。
 
 ## 验证记录
 

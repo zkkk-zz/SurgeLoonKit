@@ -1,0 +1,12 @@
+#!name=Yosei 启动直连 · Mac
+#!desc=仅配对 iPhone 发起 Yosei TCP 会话时，在后台探测原 Tailscale 策略，最多 9 次，直连即停。原访问规则不变。
+#!system=mac
+#!arguments=Device:SET_DEVICE,PhoneIP:192.0.2.2,MacIP:192.0.2.1
+#!arguments-desc=Device 为本机设备名称，PhoneIP 和 MacIP 为两端的 Tailscale IPv4。仅名称与本机一致时生效。
+#!version=2.0.0
+
+[Rule]
+#!REQUIREMENT "DEVICE_NAME=='{{{Device}}}'" AND,((SRC-IP,{{{PhoneIP}}}),(OR,((IP-CIDR,127.0.0.1/32,no-resolve),(IP-CIDR,{{{MacIP}}}/32,no-resolve))),(PROTOCOL,TCP),(DEST-PORT,7700),(SCRIPT,YoseiStartMac)),DIRECT
+
+[Script]
+#!REQUIREMENT "DEVICE_NAME=='{{{Device}}}'" YoseiStartMac = type=rule,argument="{{{MacIP}}}",script-path=https://raw.githubusercontent.com/zkkk-zz/SurgeLoonKit/main/Surge/Devices/Scripts/Yosei-Start-Mac-v2.js,timeout=1

@@ -29,7 +29,7 @@ def check():
                       DEVICE_STORE="sample.local.devices", TAILSCALE_HOST="sample-mac")
         render(sample, dest)
         devices = list(dest.rglob("*.sgmodule"))
-        modules = source_files("*.sgmodule") + devices
+        modules = source_files("*.sgmodule")
         scripts = source_files("*.js") + list(dest.rglob("*.js"))
         expected = {}
         for script in scripts:
@@ -38,6 +38,22 @@ def check():
             expected[url] = script
         used = set()
         external = set()
+        remote_devices = ROOT / "Devices/Modules"
+        for local in devices:
+            online = (remote_devices / local.name).read_text(encoding="utf-8")
+            fields = dict(iPhone=sample["PHONE_NAME"], Device=sample["MAC_NAME"],
+                          PhoneIP=sample["PHONE_IP"], MacIP=sample["MAC_IP"],
+                          Host=sample["TAILSCALE_HOST"], StoreKey=sample["DEVICE_STORE"])
+            for name, value in fields.items():
+                online = online.replace("{{{" + name + "}}}", value)
+            template = local.read_text(encoding="utf-8")
+            condition = re.search(r"(?m)^#!requirement=(.+)$", template)[1]
+            guard = '#!REQUIREMENT "' + condition + '" '
+            actual = [line for line in online.splitlines() if line and not line.startswith(("#!", "["))]
+            if actual or online.count(guard) != sum(1 for l in template.splitlines() if l and not l.startswith(("#!", "["))):
+                raise ValueError(f"设备名称检查缺失 {local.name}")
+            if online.split("[Rule]", 1)[1].replace(guard, "") != template.split("[Rule]", 1)[1]:
+                raise ValueError(f"在线设备模块与模板不一致 {local.name}")
         for module in modules:
             text = module.read_text(encoding="utf-8")
             if not text.startswith("#!name") or "@@" in text:

@@ -1,10 +1,22 @@
 # Yosei 与个人设备
 
-设备名称、Tailscale 地址、节点主机名和本地授权存储键都从上传副本中移除。带有 .in 后缀的文件是模板，请先还原。仓库里的脚本不会申请访问权限、安装证书或建立 Tailscale 连接。
+设备名称、Tailscale 地址、节点主机名和本地授权存储键都从上传副本中移除。在线安装时在 Surge 中填写参数。带有 .in 后缀的模板仅供离线生成。仓库里的脚本不会申请访问权限、安装证书或建立 Tailscale 连接。
 
 模块只在本机填入设备信息，JS 从仓库下载。设备地址、节点名和存储键经 `argument` 在运行时传入，不拼入下载地址。个人设备准入脚本固定到提交 [a53afa1](https://github.com/zkkk-zz/SurgeLoonKit/commit/a53afa10d75c9f67e257348057ede1282a615489)。审核新版后再同时更新模板 URL 和 `tools/check.py` 中的版本。
 
-## 还原
+## 在线安装
+
+在 Surge 的模块列表中选择通过 URL 安装。请从下表复制对应地址，使用与目标设备完全一致的设备名称。默认值是占位内容。每个模块都在本机核对设备名，名称不匹配时规则不生效。
+
+| 模块 | 填写的参数 |
+| --- | --- |
+| [iPhone 蜂窝预连接](https://raw.githubusercontent.com/zkkk-zz/SurgeLoonKit/main/Surge/Devices/Modules/Yosei-Cell-Auto.sgmodule) | iPhone 填手机名称，MacIP 填 Mac 的 Tailscale IPv4 |
+| [Mac 启动直连](https://raw.githubusercontent.com/zkkk-zz/SurgeLoonKit/main/Surge/Devices/Modules/Yosei-Start-Mac.sgmodule) | Device 填 Mac 名称，PhoneIP 和 MacIP 填两端的 Tailscale IPv4 |
+| [Mac 个人设备准入](Modules/PersonalDevices.sgmodule) | 另填 StoreKey 和 Host，分别为已有本地授权记录的键名和 Mac 的 Tailscale 节点名。建议复制已审核提交的 Raw 固定链接进行安装。 |
+
+模块依赖下方列出的已有策略和本机授权记录。不要把个人参数放进 URL 或提交到仓库。
+
+## 离线生成模块
 
 在 `Surge/` 目录操作。将示例复制为本地参数文件，参照下表填入本机值。不要把该文件加入版本控制。
 

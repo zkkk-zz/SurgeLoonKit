@@ -1,0 +1,15 @@
+#!name=个人设备私网接入 · Mac
+#!desc=仅给本机核验过的同一账号个人设备开放 Yosei、SSH、SFTP 和 MacHome。原 iPhone 单独保留。每月核对账号归属，接入时本机核对设备 ID。
+#!system=mac
+#!arguments=Device:SET_DEVICE,PhoneIP:192.0.2.2,MacIP:192.0.2.1,StoreKey:UNCONFIGURED,Host:UNCONFIGURED
+#!arguments-desc=Device 为本机设备名称，PhoneIP 和 MacIP 为两端的 Tailscale IPv4。StoreKey 为本地授权记录键名，Host 为 Mac 的 Tailscale 主机名。请勿填入密码或令牌。仅名称与本机一致时生效。
+#!version=1.1.0
+
+[Rule]
+#!REQUIREMENT "DEVICE_NAME=='{{{Device}}}'" AND,((SRC-IP,100.64.0.0/10),(NOT,((SRC-IP,{{{PhoneIP}}}))),(OR,((IP-CIDR,127.0.0.1/32,no-resolve),(IP-CIDR,{{{MacIP}}}/32,no-resolve))),(PROTOCOL,TCP),(DEST-PORT,7700),(SCRIPT,PersonalDeviceGate)),DIRECT
+#!REQUIREMENT "DEVICE_NAME=='{{{Device}}}'" AND,((SRC-IP,100.64.0.0/10),(NOT,((SRC-IP,{{{PhoneIP}}}))),(OR,((IP-CIDR,127.0.0.1/32,no-resolve),(IP-CIDR,{{{MacIP}}}/32,no-resolve))),(PROTOCOL,UDP),(DEST-PORT,7703),(SCRIPT,PersonalDeviceGate)),DIRECT
+#!REQUIREMENT "DEVICE_NAME=='{{{Device}}}'" AND,((SRC-IP,100.64.0.0/10),(NOT,((SRC-IP,{{{PhoneIP}}}))),(OR,((IP-CIDR,127.0.0.1/32,no-resolve),(IP-CIDR,{{{MacIP}}}/32,no-resolve))),(PROTOCOL,TCP),(DEST-PORT,22),(SCRIPT,PersonalDeviceGate)),DIRECT
+#!REQUIREMENT "DEVICE_NAME=='{{{Device}}}'" AND,((SRC-IP,100.64.0.0/10),(NOT,((SRC-IP,{{{PhoneIP}}}))),(OR,((IP-CIDR,127.0.0.1/32,no-resolve),(IP-CIDR,{{{MacIP}}}/32,no-resolve))),(PROTOCOL,TCP),(DEST-PORT,445),(SCRIPT,PersonalDeviceGate)),DIRECT
+
+[Script]
+#!REQUIREMENT "DEVICE_NAME=='{{{Device}}}'" PersonalDeviceGate = type=rule,argument="{{{MacIP}}}|{{{StoreKey}}}|{{{Host}}}",script-path=https://raw.githubusercontent.com/zkkk-zz/SurgeLoonKit/a53afa10d75c9f67e257348057ede1282a615489/Surge/Devices/Scripts/PersonalDevices.js,timeout=1
