@@ -1,0 +1,11 @@
+#!name=Yosei 启动直连 · Mac
+#!desc=仅配对 iPhone 发起 Yosei TCP 会话时，在后台探测原 Tailscale 策略，最多 9 次，直连即停。原访问规则不变。
+#!system=mac
+#!requirement=DEVICE_NAME=='@@MAC_NAME@@'
+#!version=2.0.0
+
+[Rule]
+AND,((SRC-IP,@@PHONE_IP@@),(OR,((IP-CIDR,127.0.0.1/32,no-resolve),(IP-CIDR,@@MAC_IP@@/32,no-resolve))),(PROTOCOL,TCP),(DEST-PORT,7700),(SCRIPT,YoseiStartMac)),DIRECT
+
+[Script]
+YoseiStartMac = type=rule,script-path=Yosei-Start-Mac-v2.js,timeout=1

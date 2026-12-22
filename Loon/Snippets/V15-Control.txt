@@ -1,0 +1,9 @@
+[Script]
+generic then script("AppAds-Control-Loon-v1.js", "Status") with tag="净化 · 查看状态", timeout=4
+generic then script("AppAds-Control-Loon-v1.js", "Bili") with tag="净化 · 切换B站", timeout=4
+generic then script("AppAds-Control-Loon-v1.js", "Amap") with tag="净化 · 切换高德", timeout=4
+generic then script("AppAds-Control-Loon-v1.js", "Ctrip") with tag="净化 · 切换携程", timeout=4
+generic then script("AppAds-Control-Loon-v1.js", "Qunar") with tag="净化 · 切换去哪儿", timeout=4
+generic then script("AppAds-Control-Loon-v1.js", "Ume") with tag="净化 · 切换航旅纵横", timeout=4
+generic then script("AppAds-Control-Loon-v1.js", "Music") with tag="净化 · 切换网易云音乐", timeout=4
+generic then script("AppAds-Control-Loon-v1.js", "Monitor") with tag="净化 · 切换异常检测", timeout=4

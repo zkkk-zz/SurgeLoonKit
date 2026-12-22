@@ -1,0 +1,15 @@
+.DS_Store
+*.conf
+*.p12
+*.pfx
+*.pem
+*.key
+*.mobileconfig
+*.har
+*.log
+*.zip
+*.command
+*.local.json
+.env*
+.local/
+__pycache__/

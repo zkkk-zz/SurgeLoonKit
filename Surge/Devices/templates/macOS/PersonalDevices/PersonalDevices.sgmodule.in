@@ -1,0 +1,14 @@
+#!name=个人设备私网接入 · Mac
+#!desc=仅给本机核验过的同一账号个人设备开放 Yosei、SSH、SFTP 和 MacHome。原 iPhone 单独保留。每月核对账号归属，接入时本机核对设备 ID。
+#!system=mac
+#!requirement=DEVICE_NAME=='@@MAC_NAME@@'
+#!version=1.1.0
+
+[Rule]
+AND,((SRC-IP,100.64.0.0/10),(NOT,((SRC-IP,@@PHONE_IP@@))),(OR,((IP-CIDR,127.0.0.1/32,no-resolve),(IP-CIDR,@@MAC_IP@@/32,no-resolve))),(PROTOCOL,TCP),(DEST-PORT,7700),(SCRIPT,PersonalDeviceGate)),DIRECT
+AND,((SRC-IP,100.64.0.0/10),(NOT,((SRC-IP,@@PHONE_IP@@))),(OR,((IP-CIDR,127.0.0.1/32,no-resolve),(IP-CIDR,@@MAC_IP@@/32,no-resolve))),(PROTOCOL,UDP),(DEST-PORT,7703),(SCRIPT,PersonalDeviceGate)),DIRECT
+AND,((SRC-IP,100.64.0.0/10),(NOT,((SRC-IP,@@PHONE_IP@@))),(OR,((IP-CIDR,127.0.0.1/32,no-resolve),(IP-CIDR,@@MAC_IP@@/32,no-resolve))),(PROTOCOL,TCP),(DEST-PORT,22),(SCRIPT,PersonalDeviceGate)),DIRECT
+AND,((SRC-IP,100.64.0.0/10),(NOT,((SRC-IP,@@PHONE_IP@@))),(OR,((IP-CIDR,127.0.0.1/32,no-resolve),(IP-CIDR,@@MAC_IP@@/32,no-resolve))),(PROTOCOL,TCP),(DEST-PORT,445),(SCRIPT,PersonalDeviceGate)),DIRECT
+
+[Script]
+PersonalDeviceGate = type=rule,script-path=PersonalDevices.js,timeout=1

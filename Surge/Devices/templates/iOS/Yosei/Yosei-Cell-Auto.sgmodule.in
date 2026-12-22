@@ -1,0 +1,12 @@
+#!name=Yosei 蜂窝预连接
+#!desc=仅这台 iPhone 在蜂窝切换或连接本机 Yosei 时探测。两种触发共享同一任务，最多 9 次。直连或恢复 Wi-Fi 即停止。
+#!system=ios
+#!requirement=DEVICE_NAME=='@@PHONE_NAME@@'
+#!version=4.0.0
+
+[Rule]
+AND,((DEST-PORT,7700),(PROTOCOL,TCP),(IP-CIDR,@@MAC_IP@@/32,no-resolve),(NOT,((IN-PORT,6152-6153))),(SCRIPT,YoseiConnectCell)),Yosei 专用流量
+
+[Script]
+YoseiWarmCell = type=event,event-name=network-changed,script-path=Yosei-Cell-v4.js,timeout=75
+YoseiConnectCell = type=rule,script-path=Yosei-Connect-v4.js,timeout=1

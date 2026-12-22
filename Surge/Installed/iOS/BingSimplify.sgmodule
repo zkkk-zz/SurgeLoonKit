@@ -1,0 +1,22 @@
+#!name=BingSimplify
+#!desc=BingSimplify
+
+[Script]
+
+# > bing_首页优化
+bing_16 = type=http-response, pattern=^https?:\/\/sapphire\.api\.microsoftapp\.net\/config\/api\/v1\/get, requires-body=true, max-size=3145728, script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/master/bing.js, timeout=60, script-update-interval=0
+
+[Map Local]
+
+# > bing_位置请求
+^https?:\/\/assets\.msn\.com\/service\/weather\/locations\/search data="https://raw.githubusercontent.com/mieqq/mieqq/master/reject-dict.json"
+
+# > bing_信息流
+^https?:\/\/assets\.msn\.com\/service\/news\/feed\/pages\/superapp data="https://raw.githubusercontent.com/mieqq/mieqq/master/reject-dict.json"
+
+# > bing_天气请求
+^https?:\/\/api\.msn\.com\/weather data="https://raw.githubusercontent.com/mieqq/mieqq/master/reject-dict.json"
+
+[MITM]
+
+hostname = %APPEND% sapphire.api.microsoftapp.net,assets.msn.com,api.msn.com
