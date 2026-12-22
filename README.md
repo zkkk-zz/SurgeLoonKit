@@ -18,7 +18,7 @@
 
 - **Surge**　下载需要的功能目录，把其中的模块和 JS 原名放进同一个 Surge 配置目录。可先放脚本，再启用模块。设备模板必须先在本机生成。
 - **Loon**　[安装说明](Loon/)列出了插件、脚本和 V15 内置功能的对应关系。避免重复启用。
-- **私有仓库**　登录 GitHub 后从 Code 菜单下载 ZIP，或克隆到自己的电脑。不要把访问令牌拼在订阅链接中。
+- **下载**　[下载完整 ZIP](https://github.com/zkkk-zz/Surge-Loon-Modules/archive/refs/heads/main.zip) 或克隆本仓库。公开文件无需登录，请勿在链接中添加访问令牌。
 
 ## 维护
 
