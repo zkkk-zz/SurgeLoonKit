@@ -4,10 +4,10 @@
 
 ## 还原
 
-在仓库根目录操作。将示例复制为本地参数文件，参照下表填入本机值。不要把该文件加入版本控制。
+在 `Surge/` 目录操作。将示例复制为本地参数文件，参照下表填入本机值。不要把该文件加入版本控制。
 
 ~~~sh
-cp -n Surge/Devices/settings.example.json Surge/Devices/settings.local.json
+cp -n Devices/settings.example.json Devices/settings.local.json
 ~~~
 
 | 字段 | 应填内容 |
@@ -21,7 +21,7 @@ cp -n Surge/Devices/settings.example.json Surge/Devices/settings.local.json
 python3 tools/render_devices.py
 ~~~
 
-输出在仓库根目录的 .local/Devices 下，生成操作不会改动正在运行的配置。
+输出在 Surge 目录内的 `.local/Devices/` 下，生成操作不会改动正在运行的配置。
 
 - **iOS/Yosei**　将模块和两个脚本一起使用，依赖既有的「Yosei 专用流量」策略。
 - **macOS/Yosei**　将模块和启动脚本一起使用，依赖「Yosei Mac 专用流量」策略。

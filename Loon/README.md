@@ -10,3 +10,7 @@
 | V15 手动开关 | [控制脚本](Scripts/AppAds-Control-Loon-v1.js)与[对应的 8 个操作](Snippets/V15-Control.txt)配套。操作片段仅用于 V15 内置方式，独立插件有自己的参数。 |
 
 这些文件按 Loon 语法组织。独立外链插件只做了离线检查，未导入手机。开启 HTTPS 解密前请核对插件的 Mitm 主机列表。若更换主配置，请先确认里面没有重复规则。
+
+## 离线检查
+
+在 `Loon/` 目录运行 `python3 tools/check.py`。需要 Python 3.9+ 和 Node.js。检查包括 [插件](Plugins/) 和 [控制片段](Snippets/) 的本地脚本引用及 JavaScript 语法，不连接设备或更改配置。

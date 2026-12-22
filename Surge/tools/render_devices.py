@@ -5,7 +5,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "Surge" / "Devices"
+SOURCE = ROOT / "Devices"
 OUTPUT = ROOT / ".local" / "Devices"
 
 
@@ -44,6 +44,6 @@ def render(settings, output):
 if __name__ == "__main__":
     path = SOURCE / "settings.local.json"
     if not path.exists():
-        raise SystemExit("请先创建 Surge/Devices/settings.local.json")
+        raise SystemExit("请先在 Surge 目录中创建 Devices/settings.local.json")
     render(json.loads(path.read_text(encoding="utf-8")), OUTPUT)
-    print("已生成 .local/Devices，未改动正在使用的配置。")
+    print("已生成 Surge 目录下的 .local/Devices，未改动正在使用的配置。")
