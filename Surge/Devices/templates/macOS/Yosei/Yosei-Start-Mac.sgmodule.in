@@ -8,4 +8,4 @@
 AND,((SRC-IP,@@PHONE_IP@@),(OR,((IP-CIDR,127.0.0.1/32,no-resolve),(IP-CIDR,@@MAC_IP@@/32,no-resolve))),(PROTOCOL,TCP),(DEST-PORT,7700),(SCRIPT,YoseiStartMac)),DIRECT
 
 [Script]
-YoseiStartMac = type=rule,script-path=Yosei-Start-Mac-v2.js,timeout=1
+YoseiStartMac = type=rule,argument="@@MAC_IP@@",script-path=https://raw.githubusercontent.com/zkkk-zz/SurgeLoonKit/main/Surge/Devices/Scripts/Yosei-Start-Mac-v2.js,timeout=1

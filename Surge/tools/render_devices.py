@@ -1,4 +1,4 @@
-"""Render personal-device modules offline. No network access or activation."""
+"""Render local module parameters with repository script URLs. No network access or activation."""
 import ipaddress
 import json
 import re

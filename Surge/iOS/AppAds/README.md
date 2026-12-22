@@ -1,6 +1,6 @@
 # App 广告净化 · 本地 1.0.9  |  Surge iPhone
 
-当前 iPhone 已启用合并模块。无需重复安装。
+“本地”表示脚本在设备上处理请求。脚本从 SurgeLoonKit 下载，更新同名模块时保留原开关。
 
 B 站开屏、首页、播放、暂停及评论过滤同时支持默认 HTTPS 地址和显式带 `:443` 的地址。B 站响应超过 4 MiB 或 gRPC 内的 gzip 消息解压后超过 8 MiB 时原样放行，不增加或清除异常计数。携程和去哪儿的脚本分别处理各自的广告接口。
 
@@ -42,6 +42,6 @@ B 站开屏、首页、播放、暂停及评论过滤同时支持默认 HTTPS �
 
 ## 安装
 
-- 将本包中 6 个 JS 和 1 个 sgmodule 原名放到同一 Surge 配置目录，确认 iPhone 已下载。在手机端仅启用合并版，保留脚本、重写和 MitM 功能。此包不含个人证书、主配置或节点。
+- 通过[模块地址](https://raw.githubusercontent.com/zkkk-zz/SurgeLoonKit/main/Surge/iOS/AppAds/AppAds-Local.sgmodule)安装或更新同名模块。确认六个脚本资源已就绪，无需手工复制 JS。请勿同时启用重复版本。
 
 [Surge 模块和参数说明](https://manual.nssurge.com/profile/module.html)

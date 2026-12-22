@@ -18,12 +18,13 @@ def check():
         if "[Script]" not in text:
             raise ValueError(f"缺少 Script 段 {path.name}")
         refs.update(re.findall(r'script\("([^"]+\.js)"', text))
-    names = {p.name for p in scripts}
+    base = "https://raw.githubusercontent.com/zkkk-zz/SurgeLoonKit/main/Loon/Scripts/"
+    names = {base + p.name for p in scripts}
     if names != refs:
         raise ValueError(f"脚本缺失 {sorted(refs - names)}，未引用 {sorted(names - refs)}")
     for path in scripts:
         subprocess.run(["node", "--check", str(path)], check=True)
-    print(f"Loon {len(plugins)} plugins, {len(scripts)} local scripts")
+    print(f"Loon {len(plugins)} plugins, {len(scripts)} repository scripts")
 
 
 if __name__ == "__main__":

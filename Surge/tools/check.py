@@ -1,10 +1,14 @@
-"""Check local paths, JS syntax and template rendering without making network requests."""
+"""Check repository URLs, JS syntax and template rendering without making network requests."""
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import json
 import re
 import subprocess
 from render_devices import OUTPUT, ROOT, render
+
+BASE = "https://raw.githubusercontent.com/zkkk-zz/SurgeLoonKit/"
+DEVICE_REVISION = "a53afa10d75c9f67e257348057ede1282a615489"
+
 
 def source_files(pattern):
     return [
@@ -27,6 +31,11 @@ def check():
         devices = list(dest.rglob("*.sgmodule"))
         modules = source_files("*.sgmodule") + devices
         scripts = source_files("*.js") + list(dest.rglob("*.js"))
+        expected = {}
+        for script in scripts:
+            revision = DEVICE_REVISION if script.name == "PersonalDevices.js" else "main"
+            url = BASE + revision + "/Surge/" + script.relative_to(ROOT).as_posix()
+            expected[url] = script
         used = set()
         external = set()
         for module in modules:
@@ -34,18 +43,17 @@ def check():
             if not text.startswith("#!name") or "@@" in text:
                 raise ValueError(f"模块头或参数有误 {module.name}")
             for ref in re.findall(r"(?i)script-path\s*=\s*([^,\s]+)", text):
-                if ref.startswith("https://"):
+                if ref in expected:
+                    used.add(ref)
+                elif ref.startswith("https://") and not ref.startswith(BASE):
                     external.add(ref)
                 else:
-                    target = module.parent/ref
-                    if not target.is_file():
-                        raise FileNotFoundError(target)
-                    used.add(target)
-        if set(scripts) != used:
-            raise ValueError("Surge 本地脚本引用不一致")
+                    raise ValueError(f"未识别的脚本路径 {module.name}")
+        if set(expected) != used:
+            raise ValueError("Surge 仓库脚本引用不一致")
         js_check(scripts)
-        print(f"Surge {len(modules)} modules, {len(scripts)} local scripts")
-        print(f"{len(external)} remote references preserved, no downloads performed")
+        print(f"Surge {len(modules)} modules, {len(scripts)} repository scripts")
+        print(f"{len(external)} upstream URLs preserved, no downloads performed")
 
 if __name__=="__main__":
     check()

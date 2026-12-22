@@ -15,7 +15,7 @@
 
 ## 安装与停用
 
-先将 WXExternal-Local-v23.js 放入 Surge 配置目录，再放入同一目录的 WXExternal-Local.sgmodule 并替换旧版。iPhone 开启「微信外链 · 本地自动继续」，并允许 Surge 发送通知。需要已配置本机 Surge 的脚本和 HTTPS 解密，已信任证书。模块启用期间 Surge 能读取 weixin110.qq.com 的请求和响应，可能涉及登录态和完整链接。在模块列表关闭即可停止处理新页面。
+通过[模块地址](https://raw.githubusercontent.com/zkkk-zz/SurgeLoonKit/main/Surge/iOS/WeChat/WXExternal-Local.sgmodule)安装或更新同名模块。脚本由 Surge 下载，无需手工复制。iPhone 开启「微信外链 · 本地自动继续」，并允许 Surge 发送通知。需要已配置本机 Surge 的脚本和 HTTPS 解密，已信任证书。模块启用期间 Surge 能读取 weixin110.qq.com 的请求和响应，可能涉及登录态和完整链接。在模块列表关闭即可停止处理新页面。
 
 ## 验证记录
 

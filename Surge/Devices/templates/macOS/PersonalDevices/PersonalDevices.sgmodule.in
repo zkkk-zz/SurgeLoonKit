@@ -11,4 +11,4 @@ AND,((SRC-IP,100.64.0.0/10),(NOT,((SRC-IP,@@PHONE_IP@@))),(OR,((IP-CIDR,127.0.0.
 AND,((SRC-IP,100.64.0.0/10),(NOT,((SRC-IP,@@PHONE_IP@@))),(OR,((IP-CIDR,127.0.0.1/32,no-resolve),(IP-CIDR,@@MAC_IP@@/32,no-resolve))),(PROTOCOL,TCP),(DEST-PORT,445),(SCRIPT,PersonalDeviceGate)),DIRECT
 
 [Script]
-PersonalDeviceGate = type=rule,script-path=PersonalDevices.js,timeout=1
+PersonalDeviceGate = type=rule,argument="@@MAC_IP@@|@@DEVICE_STORE@@|@@TAILSCALE_HOST@@",script-path=https://raw.githubusercontent.com/zkkk-zz/SurgeLoonKit/a53afa10d75c9f67e257348057ede1282a615489/Surge/Devices/Scripts/PersonalDevices.js,timeout=1

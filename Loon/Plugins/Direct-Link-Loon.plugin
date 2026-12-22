@@ -1,9 +1,9 @@
 #!name = 外链直跳 · 本地
-#!desc = 仅用于没有内置该规则的配置。依赖 Scripts 中的 Direct-Link-Loon-v1.js。
+#!desc = 仅用于没有内置该规则的配置。从 SurgeLoonKit 下载直跳脚本。
 #!system = iOS,iPadOS
 
 [Script]
-request if ${url} ~= /^https?:\/\/(?:link\.(?:zhihu\.com|csdn\.net|juejin\.cn)\/\?|(?:www\.)?jianshu\.com\/go-wild\?|c\.pc\.qq\.com\/(?:middlem|ios|pc|index)\.html\?|weibo\.cn\/sinaurl\?)/i then script("Direct-Link-Loon-v1.js") with tag="外链直跳", timeout=5
+request if ${url} ~= /^https?:\/\/(?:link\.(?:zhihu\.com|csdn\.net|juejin\.cn)\/\?|(?:www\.)?jianshu\.com\/go-wild\?|c\.pc\.qq\.com\/(?:middlem|ios|pc|index)\.html\?|weibo\.cn\/sinaurl\?)/i then script("https://raw.githubusercontent.com/zkkk-zz/SurgeLoonKit/main/Loon/Scripts/Direct-Link-Loon-v1.js") with tag="外链直跳", timeout=5
 
 [Mitm]
 hostname = link.zhihu.com,link.csdn.net,link.juejin.cn,www.jianshu.com,jianshu.com,c.pc.qq.com,weibo.cn
